@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>آموزش زبان انگلیسی | صفحه اصلی</title>
+    <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Vazirmatn', Tahoma, sans-serif;
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 50%, #6a11cb 100%);
+            min-height: 100vh;
+            color: #333;
+        }
+
+        /* ===== هدر ===== */
+        header {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+            padding: 18px 40px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            color: #fff;
+            font-weight: 700;
+            font-size: 1.3rem;
+        }
+
+        .logo-icon {
+            width: 42px;
+            height: 42px;
+            background: linear-gradient(135deg, #ffd700, #ff8c00);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.4rem;
+            box-shadow: 0 4px 15px rgba(255, 215, 0, 0.4);
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 30px;
+        }
+
+        nav a {
+            color: rgba(255, 255, 255, 0.85);
+            text-decoration: none;
+            font-size: 0.95rem;
+            transition: 0.3s;
+            position: relative;
+        }
+
+        nav a:hover {
+            color: #ffd700;
+        }
+
+        nav a::after {
+            content: '';
+            position: absolute;
+            bottom: -6px;
+            right: 0;
+            width: 0;
+            height: 2px;
+            background: #ffd700;
+            transition: 0.3s;
+        }
+
+        nav a:hover::after {
+            width: 100%;
+        }
+
+        /* ===== بخش قهرمان ===== */
+        .hero {
+            text-align: center;
+            padding: 80px 20px 60px;
+            color: #fff;
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            font-weight: 700;
+            margin-bottom: 20px;
+            text-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+            line-height: 1.4;
+        }
+
+        .hero h1 span {
+            background: linear-gradient(90deg, #ffd700, #ff8c00);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero p {
+            font-size: 1.15rem;
+            color: rgba(255, 255, 255, 0.85);
+            max-width: 600px;
+            margin: 0 auto 35px;
+            line-height: 2;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 15px 45px;
+            background: linear-gradient(135deg, #ffd700, #ff8c00);
+            color: #1e3c72;
+            font-weight: 700;
+            font-size: 1.05rem;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            text-decoration: none;
+            transition: 0.3s;
+            box-shadow: 0 8px 25px rgba(255, 215, 0, 0.4);
+        }
+
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 35px rgba(255, 215, 0, 0.6);
+        }
+
+        /* ===== بخش دوره‌ها ===== */
+        .courses {
+            padding: 40px 40px 80px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            text-align: center;
+            color: #fff;
+            font-size: 1.8rem;
+            margin-bottom: 45px;
+        }
+
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 70px;
+            height: 3px;
+            background: linear-gradient(90deg, #ffd700, #ff8c00);
+            margin: 15px auto 0;
+            border-radius: 3px;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 25px;
+        }
+
+        .card {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 20px;
+            padding: 30px 25px;
+            text-align: center;
+            transition: 0.35s;
+            cursor: pointer;
+            border: 2px solid transparent;
+        }
+
+        .card:hover {
+            transform: translateY(-8px);
+            border-color: #ffd700;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.25);
+        }
+
+        .card-icon {
+            width: 70px;
+            height: 70px;
+            margin: 0 auto 20px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            background: linear-gradient(135deg, #e0e7ff, #c7d2fe);
+        }
+
+        .card h3 {
+            font-size: 1.2rem;
+            margin-bottom: 12px;
+            color: #1e3c72;
+        }
+
+        .card p {
+            font-size: 0.9rem;
+            color: #666;
+            line-height: 1.8;
+        }
+
+        .card .level {
+            display: inline-block;
+            margin-top: 15px;
+            padding: 5px 16px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            background: #e0f2fe;
+            color: #0369a1;
+        }
+
+        /* ===== فوتر ===== */
+        footer {
+            text-align: center;
+            padding: 30px;
+            color: rgba(255, 255, 255, 0.7);
+            font-size: 0.9rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.15);
+        }
+
+        /* ===== ریسپانسیو ===== */
+        @media (max-width: 768px) {
+            header {
+                padding: 15px 20px;
+                flex-direction: column;
+                gap: 12px;
+            }
+
+            nav ul {
+                gap: 18px;
+            }
+
+            .hero h1 {
+                font-size: 2rem;
+            }
+
+            .hero {
+                padding: 50px 20px 40px;
+            }
+
+            .courses {
+                padding: 20px 20px 60px;
+            }
+        }
+    </style>
+</head>
+
+<body> <!-- هدر -->
+    <header>
+        <div class="logo">
+            <div class="logo-icon">🎓</div> <span>English Learn</span>
+        </div>
+        <nav>
+            <ul>
+                <li><a href="#">خانه</a></li>
+                <li><a href="#courses">دوره‌ها</a></li>
+                <li><a href="#">درباره ما</a></li>
+                <li><a href="#">تماس</a></li>
+            </ul>
+        </nav>
+    </header> <!-- بخش قهرمان -->
+    <section class="hero">
+        <h1>زبان انگلیسی را <span>آسان</span> یاد بگیرید</h1>
+        <p> با دوره‌های آموزشی تعاملی، از مبتدی تا پیشرفته در کنار ما باشید و مهارت‌های گفتاری، شنیداری، خواندن و نوشتن
+            خود را تقویت کنید. </p> <a href="#courses" class="btn">شروع یادگیری رایگان</a>
+    </section> <!-- دوره‌ها -->
+    <section class="courses" id="courses">
+        <h2 class="section-title">دوره‌های آموزشی</h2>
+        <div class="grid">
+            <div class="card">
+                <div class="card-icon">🔤</div>
+                <h3>الفبای انگلیسی</h3>
+                <p>یادگیری حروف، صداها و تلفظ صحیح از پایه‌ترین سطح.</p> <span class="level">مبتدی</span>
+            </div>
+            <div class="card">
+                <div class="card-icon">📚</div>
+                <h3>گرامر پایه</h3>
+                <p>آشنایی با زمان‌ها، ساختار جملات و قواعد ضروری انگلیسی.</p> <span class="level">مبتدی تا متوسط</span>
+            </div>
+            <div class="card">
+                <div class="card-icon">💬</div>
+                <h3>مکالمه روزمره</h3>
+                <p>تمرین مکالمات واقعی برای موقعیت‌های روزمره و سفر.</p> <span class="level">متوسط</span>
+            </div>
+            <div class="card">
+                <div class="card-icon">🎧</div>
+                <h3>تقویت شنیداری</h3>
+                <p>بهبود مهارت شنیدن با فایل‌های صوتی متنوع و تمرین‌های هدفمند.</p> <span class="level">متوسط</span>
+            </div>
+            <div class="card">
+                <div class="card-icon">✍️</div>
+                <h3>نوشتار پیشرفته</h3>
+                <p>یادگیری نگارش مقاله، ایمیل و متن‌های حرفه‌ای به انگلیسی.</p> <span class="level">پیشرفته</span>
+            </div>
+            <div class="card">
+                <div class="card-icon">🎯</div>
+                <h3>آمادگی آیلتس</h3>
+                <p>تمرین تخصصی چهار مهارت برای کسب نمره بالا در آزمون آیلتس.</p> <span class="level">پیشرفته</span>
+            </div>
+        </div>
+    </section> <!-- فوتر -->
+    <footer> © ۱۴۰۴ — تمامی حقوق برای English Learn محفوظ است. </footer>
+</body>
+
+</html> `
